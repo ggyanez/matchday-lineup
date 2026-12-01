@@ -1,5 +1,6 @@
 import "server-only";
 import { cookies } from "next/headers";
+import { DEMO_SESSION, IS_DEMO } from "@/lib/demo";
 import { NextResponse } from "next/server";
 import { SignJWT, jwtVerify } from "jose";
 
@@ -67,6 +68,8 @@ export async function createSession(payload: SessionPayload): Promise<void> {
 
 /** Reads and verifies the session cookie for the current request. `null` if absent, expired, or invalid. */
 export async function getSession(): Promise<SessionPayload | null> {
+  // The demo has no login: every request is the sample team's coach.
+  if (IS_DEMO) return DEMO_SESSION;
   const cookieStore = await cookies();
   const token = cookieStore.get(COOKIE_NAME)?.value;
   if (!token) return null;

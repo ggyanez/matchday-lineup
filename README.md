@@ -61,7 +61,7 @@ different data backend or enable AI explanations.
 ## Data storage
 
 The data layer is abstracted behind a small `JsonDocumentStore` interface
-with two implementations:
+with three implementations:
 
 - **Local** (default): a JSON file under `.data/`, ignored by git. Meant for
   development only.
@@ -70,6 +70,8 @@ with two implementations:
   change history — and there's no database service that can pause or
   delete itself after a period of inactivity, which matters for an app
   that's typically only used once a week.
+- **Turso**: each JSON document as a row in a libSQL database. Used by the
+  public demo, which needs its own writable store that's cheap to reset.
 
 ### Running with the GitHub backend
 
@@ -92,6 +94,19 @@ GITHUB_DATA_TOKEN=<fine-grained PAT, Contents: read & write, scoped to that repo
 
 The token should be scoped to only the data repository, and stored as a
 secret environment variable — never committed.
+
+### Public demo
+
+A second Vercel project builds this same repo as a login-free demo with a
+sample team. It sets `NEXT_PUBLIC_DEMO_MODE=1`, `DATA_BACKEND=turso`,
+`TURSO_DATABASE_URL` / `TURSO_AUTH_TOKEN` (a database of its own) and a
+`CRON_SECRET`, and no `ANTHROPIC_API_KEY`: the AI analysis is off there.
+Vercel Cron reseeds it every night (`/api/demo/reset`, in `vercel.json`);
+call that route once by hand to seed it the first time:
+
+```bash
+curl -H "Authorization: Bearer $CRON_SECRET" https://<demo-url>/api/demo/reset
+```
 
 ## Tech stack
 

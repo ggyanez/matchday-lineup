@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { decryptSession, SESSION_COOKIE_NAME } from "@/lib/auth/session";
+import { IS_DEMO } from "@/lib/demo";
 
 const PUBLIC_ROUTES = ["/login"];
 
@@ -16,6 +17,11 @@ const PUBLIC_ROUTES = ["/login"];
  */
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
+
+  // The demo has no login: everyone is in, and /login just goes home.
+  if (IS_DEMO) {
+    return pathname === "/login" ? NextResponse.redirect(new URL("/", request.url)) : NextResponse.next();
+  }
   const token = request.cookies.get(SESSION_COOKIE_NAME)?.value;
   const session = token ? await decryptSession(token) : null;
 

@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { explainRecommendation } from "@/lib/ai/lineup-explainer";
 import { DEFAULT_LOCALE, isLocale, type Locale } from "@/lib/i18n/locale";
 import { requireSession } from "@/lib/auth/session";
+import { IS_DEMO } from "@/lib/demo";
 import type { FormationRecommendation } from "@/lib/lineup/matching";
 
 interface AnalyzeRequestBody {
@@ -32,6 +33,8 @@ function isRecommendationShaped(value: unknown): value is FormationRecommendatio
 export async function POST(request: NextRequest) {
   const session = await requireSession();
   if (session instanceof NextResponse) return session;
+  // The demo never calls Anthropic; the button is disabled there too.
+  if (IS_DEMO) return NextResponse.json({ error: "AI analysis is off in the demo." }, { status: 403 });
 
   const body = (await request.json().catch(() => null)) as AnalyzeRequestBody | null;
 

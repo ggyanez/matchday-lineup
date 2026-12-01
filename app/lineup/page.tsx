@@ -33,6 +33,7 @@ import { buildRecommendationFromAssignment, type SlotAssignment } from "@/lib/li
 import { clearMatchDayDraft, loadMatchDayDraft, saveMatchDayDraft } from "@/lib/matchday-storage";
 import { useRefetchOnFocus } from "@/lib/use-refetch-on-focus";
 import { useLocale } from "@/lib/i18n/LocaleContext";
+import { IS_DEMO } from "@/lib/demo";
 import { formatConfirmedCount } from "@/lib/i18n/translations";
 
 function assignmentsFromSlots(slots: SlotAssignment[]): SlotAssignments {
@@ -519,12 +520,13 @@ export default function MatchDayPage() {
 
             <button
               onClick={handleAnalyze}
-              disabled={analyzing}
+              disabled={analyzing || IS_DEMO}
               className="mt-3 rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-accent-foreground transition hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-40"
             >
               {analyzing ? `✨ ${t("matchday.analyzingButton")}` : `✨ ${t("matchday.analyzeButton")}`}
             </button>
 
+            {IS_DEMO && <p className="mt-2 text-sm text-muted">{t("matchday.analysisDemoOff")}</p>}
             {analysisError && <p className="mt-2 text-sm text-danger">{analysisError}</p>}
 
             {analysis && (

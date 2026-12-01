@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useLocale } from "@/lib/i18n/LocaleContext";
 import { logoutRequest } from "@/lib/api-client";
+import { IS_DEMO } from "@/lib/demo";
 
 interface NavBarProps {
   /** `null` when there's no signed-in session (e.g. on /login). */
@@ -87,7 +88,7 @@ export default function NavBar({ user }: NavBarProps) {
               🇺🇸
             </button>
           </div>
-          {user && (
+          {user && !IS_DEMO && (
             <button
               type="button"
               onClick={handleLogout}

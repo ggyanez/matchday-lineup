@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import NavBar from "@/components/NavBar";
+import DemoBanner from "@/components/DemoBanner";
+import { IS_DEMO } from "@/lib/demo";
 import { LocaleProvider } from "@/lib/i18n/LocaleContext";
 import { getSession } from "@/lib/auth/session";
 import "./globals.css";
@@ -31,6 +33,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col">
         <LocaleProvider>
+          {IS_DEMO && <DemoBanner />}
           <NavBar user={session ? { username: session.username, teamName: session.teamName } : null} />
           <main className="flex-1">{children}</main>
         </LocaleProvider>

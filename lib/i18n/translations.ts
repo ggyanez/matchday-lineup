@@ -101,6 +101,8 @@ const STRINGS = {
     "matchday.analyzeButton": "Analizar alineación con IA",
     "matchday.analyzingButton": "Analizando...",
     "matchday.analysisError": "No se pudo analizar la alineación. Probá de nuevo.",
+    "matchday.analysisDemoOff": "En la demo la IA está apagada: en la versión real, Claude analiza la alineación que armaste.",
+    "demo.banner": "Demo con datos de ejemplo · podés probar todo, se reinicia cada noche",
     "matchday.staleExplanationNote":
       "La alineación o los datos de algún jugador (posición, pie, lesión) cambiaron desde que se pidió este análisis — puede estar desactualizado.",
     "matchday.bench": "Banco",
@@ -227,6 +229,8 @@ const STRINGS = {
     "matchday.analyzeButton": "Analyze Lineup with AI",
     "matchday.analyzingButton": "Analyzing...",
     "matchday.analysisError": "Could not analyze the lineup. Please try again.",
+    "matchday.analysisDemoOff": "AI is off in the demo: in the real app, Claude analyzes the lineup you put together.",
+    "demo.banner": "Demo with sample data · try anything, it resets every night",
     "matchday.staleExplanationNote":
       "The lineup or a player's details (position, foot, injury) have changed since this analysis was requested — it may be out of date.",
     "matchday.bench": "Bench",

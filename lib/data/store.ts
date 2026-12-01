@@ -1,6 +1,7 @@
 import type { JsonDocumentStore } from "./json-store";
 import { LocalJsonStore } from "./local-json-store";
 import { GithubJsonStore } from "./github-json-store";
+import { TursoJsonStore } from "./turso-json-store";
 
 /**
  * Picks the storage backend based on environment configuration.
@@ -13,6 +14,10 @@ import { GithubJsonStore } from "./github-json-store";
  */
 export function createJsonStore<T>(fileName: string, defaultValue: T): JsonDocumentStore<T> {
   const backend = process.env.DATA_BACKEND ?? "local";
+
+  if (backend === "turso") {
+    return new TursoJsonStore<T>(fileName, defaultValue);
+  }
 
   if (backend === "github") {
     return new GithubJsonStore<T>(
